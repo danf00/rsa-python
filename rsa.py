@@ -1,5 +1,7 @@
 import math
 import random
+import sympy
+import ast
 
 def zufällig_teilerfremd(Phi: int):
     while True:
@@ -10,15 +12,37 @@ def zufällig_teilerfremd(Phi: int):
 def Phi(p, q):
     return (p-1)*(q-1)
 
-p = 7
-q = 11
-n = p * q
+def verschlüsseln(nachricht, n, e):
+    return pow(int(nachricht), int(e), int(n))
 
-phi = Phi(p, q)
-e = zufällig_teilerfremd(phi)
-d = pow(e, -1, phi)
+def entschlüsseln(nachricht, n, d):
+    return pow(int(nachricht), int(d), int(n))
 
-PublicKey = (n, e)
-PrivatKey = (n, d)
 
-print()
+print("1 | privateKey&publicKey erstellen")
+print("2 | nachricht entschlüsseln")
+print("3 | Mit PuclicKey und nachricht verschlüsseln")
+
+option = input("Option:-")
+
+if option == "1":
+    p = sympy.randprime(10**50, 10**60)
+    q = sympy.randprime(10**50, 10**60)
+    n = p*q
+    phi = Phi(p, q)
+    e = zufällig_teilerfremd(phi)
+    d = pow(e, -1, phi)
+    print((n, e), "--> (n, e) | ### öffentlich")
+    print((n, d), "--> (n, d) | ### geheim")
+elif option == "2":
+    privateKey = input("PrivateKey: ")
+    nachricht = input("nachricht: ")
+
+    privateKey = ast.literal_eval(privateKey)
+    
+    print(entschlüsseln(nachricht, privateKey[0], privateKey[1]))
+elif option == "3":
+    PublicKey = input("PublicKey: ")
+    nachricht = input("nachricht: ")
+    PublicKey = ast.literal_eval(PublicKey)
+    print(verschlüsseln(nachricht, PublicKey[0], PublicKey[1]))
