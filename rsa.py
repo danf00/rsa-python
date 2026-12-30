@@ -3,6 +3,7 @@ import random
 import sympy
 import ast
 
+
 def zufällig_teilerfremd(Phi: int):
     while True:
         e = random.randrange(2, Phi)
@@ -26,8 +27,8 @@ print("3 | Mit PuclicKey und nachricht verschlüsseln")
 option = input("Option:-")
 
 if option == "1":
-    p = sympy.randprime(10**50, 10**60)
-    q = sympy.randprime(10**50, 10**60)
+    p = sympy.randprime(10**19, 10*20)
+    q = sympy.randprime(10**19, 10*20)
     n = p*q
     phi = Phi(p, q)
     e = zufällig_teilerfremd(phi)
@@ -42,7 +43,6 @@ elif option == "2":
     
     print(entschlüsseln(nachricht, privateKey[0], privateKey[1]))
 elif option == "3":
-    PublicKey = input("PublicKey: ")
     nachricht = input("nachricht: ")
-    PublicKey = ast.literal_eval(PublicKey)
-    print(verschlüsseln(nachricht, PublicKey[0], PublicKey[1]))
+    nachricht = nachricht.split(",")
+    print(verschlüsseln(nachricht[0], nachricht[1], nachricht[2]))
